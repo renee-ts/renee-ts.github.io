@@ -24,7 +24,7 @@
 
 .container {
   max-width: 100%;
-  padding-left: var(--gutter);
+  padding-left: max(var(--gutter), 1rem);
 }
 
 .sidebar {
@@ -95,7 +95,16 @@
   color: var(--color-gray-2);
 }
 
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 @media (max-width: 1239px) {
+  .container {
+    padding-right: max(var(--gutter), 1rem);
+  }
+
   .sidenote {
     display: none;
   }

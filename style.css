@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 
+* {
+  box-sizing: border-box;
+}
+
 html {
   font-size: 112.5%;
 }
@@ -150,6 +154,7 @@ ul {
 
   .content {
     align-items: flex-start;
+    padding: 1rem 1rem;
   }
 }
 

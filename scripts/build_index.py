@@ -221,6 +221,9 @@ PAGE_HEAD = """<!DOCTYPE html>
     }
 
     @media (max-width: 900px) {
+      .blog-main {
+        min-width: 0;
+      }
       .blog-container {
         flex-direction: column;
       }
@@ -234,6 +237,12 @@ PAGE_HEAD = """<!DOCTYPE html>
         display: inline-block;
         margin-bottom: 0;
       }
+      .sidebar-header {
+        width: 100%;
+        }
+      .feed-link {
+        width: 100%;
+        }
     }
   </style>
 </head>
