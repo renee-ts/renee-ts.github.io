@@ -6,6 +6,14 @@
     <description>Math, AI safety research, and game development.</description>
     <atom:link href="https://renee-ts.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Lagrangian Duality is Actually a Two-Player Game</title>
+      <link>https://renee-ts.github.io/blog/posts/optimization/lagrangian_duality/ld.html</link>
+      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/optimization/lagrangian_duality/ld.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Lagrangian duality, and why a minimization problem is a min max problem, and its dual is a max min problem; how this can be viewed as a two-player game.</description>
+      <category>optimization</category>
+    </item>
+    <item>
       <title>Devlog 01: Actions</title>
       <link>https://renee-ts.github.io/blog/posts/dev/01_actions/actions.html</link>
       <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/dev/01_actions/actions.html</guid>
