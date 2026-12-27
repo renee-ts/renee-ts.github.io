@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
 POSTS = BLOG / "posts"
-SITE_URL = "https://renee-ts.github.io"
+SITE_URL = "https://renee.st"
+STATIC_PAGES = ["/", "/research.html", "/teaching.html"]
 FEED_TITLE = "Renee's Blog"
 FEED_DESC = "Math, AI safety research, and game development."
 
@@ -72,6 +73,7 @@ PAGE_HEAD = """<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog</title>
+  <link rel="canonical" href="%CANONICAL%" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="alternate" type="application/rss+xml" title="Renee's Blog" href="/blog/feed.xml" />
   <style>
@@ -275,7 +277,8 @@ def render_post_item(p):
 
 
 def render_page(posts, tag_counts, active=None):
-    parts = [PAGE_HEAD]
+    path = f"/blog/tag/{active}/" if active else "/blog/"
+    parts = [PAGE_HEAD.replace("%CANONICAL%", html.escape(SITE_URL + path))]
     parts.extend(render_post_item(p) for p in posts)
     parts.append("  </main>\n\n")
     parts.append('  <aside class="blog-sidebar">\n')
@@ -338,6 +341,21 @@ def render_feed(posts):
     return "\n".join(out) + "\n"
 
 
+def render_sitemap(posts, tag_counts):
+    entries = [(path, None) for path in STATIC_PAGES + ["/blog/"]]
+    entries += [(f"/blog/tag/{tag}/", None) for tag, _ in tag_counts]
+    entries += [(p["url"], p["date"]) for p in posts]
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, date in entries:
+        lastmod = f"<lastmod>{date}</lastmod>" if date else ""
+        out.append(f"  <url><loc>{html.escape(SITE_URL + path)}</loc>{lastmod}</url>")
+    out.append("</urlset>")
+    return "\n".join(out) + "\n"
+
+
 def main():
     posts = load_posts()
 
@@ -359,9 +377,10 @@ def main():
         (d / "index.html").write_text(render_page(tagged, tag_counts, tag), encoding="utf-8")
 
     (BLOG / "feed.xml").write_text(render_feed(posts), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(render_sitemap(posts, tag_counts), encoding="utf-8")
 
     print(f"{len(posts)} posts, {len(tag_counts)} tags -> "
-          "blog/index.html, blog/tag/*/index.html, blog/feed.xml")
+          "blog/index.html, blog/tag/*/index.html, blog/feed.xml, sitemap.xml")
 
 
 if __name__ == "__main__":

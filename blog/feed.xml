@@ -2,45 +2,45 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Renee's Blog</title>
-    <link>https://renee-ts.github.io/blog/index.html</link>
+    <link>https://renee.st/blog/index.html</link>
     <description>Math, AI safety research, and game development.</description>
-    <atom:link href="https://renee-ts.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://renee.st/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Lagrangian Duality is Actually a Two-Player Game</title>
-      <link>https://renee-ts.github.io/blog/posts/optimization/lagrangian_duality/ld.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/optimization/lagrangian_duality/ld.html</guid>
+      <link>https://renee.st/blog/posts/optimization/lagrangian_duality/ld.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/optimization/lagrangian_duality/ld.html</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <description>Lagrangian duality, and why a minimization problem is a min max problem, and its dual is a max min problem; how this can be viewed as a two-player game.</description>
       <category>optimization</category>
     </item>
     <item>
       <title>Devlog 01: Actions</title>
-      <link>https://renee-ts.github.io/blog/posts/dev/01_actions/actions.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/dev/01_actions/actions.html</guid>
+      <link>https://renee.st/blog/posts/dev/01_actions/actions.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/dev/01_actions/actions.html</guid>
       <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
       <description>Overview of different types of actions, along with some possible AoE types, that various actions can have.</description>
       <category>gamedev</category>
     </item>
     <item>
       <title>Devlog 00: Introduction</title>
-      <link>https://renee-ts.github.io/blog/posts/dev/00_intro/intro.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/dev/00_intro/intro.html</guid>
+      <link>https://renee.st/blog/posts/dev/00_intro/intro.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/dev/00_intro/intro.html</guid>
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
       <description>Introducing the game, including my inspirations and some themes I wish to explore.</description>
       <category>gamedev</category>
     </item>
     <item>
       <title>Triangle With Minimum Perimeter</title>
-      <link>https://renee-ts.github.io/blog/posts/puzzles/min_perimeter/mp.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/puzzles/min_perimeter/mp.html</guid>
+      <link>https://renee.st/blog/posts/puzzles/min_perimeter/mp.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/puzzles/min_perimeter/mp.html</guid>
       <pubDate>Thu, 25 Jun 2026 00:00:00 +0000</pubDate>
       <description>1998 Putnam Problem B-2: determining minimum perimeter of a triangle with a fixed vertex at p, one on the line y=x, and one on the x-axis.</description>
       <category>puzzles</category>
     </item>
     <item>
       <title>Information Geometry Chapter 00: Smooth Manifolds</title>
-      <link>https://renee-ts.github.io/blog/posts/info_geom/chapter_0_bg/chapter_0.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/info_geom/chapter_0_bg/chapter_0.html</guid>
+      <link>https://renee.st/blog/posts/info_geom/chapter_0_bg/chapter_0.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/info_geom/chapter_0_bg/chapter_0.html</guid>
       <pubDate>Tue, 12 May 2026 00:00:00 +0000</pubDate>
       <description>Introduction to differential geometry, including all background material needed to define Riemannian manifolds.</description>
       <category>information-geometry</category>
@@ -48,8 +48,8 @@
     </item>
     <item>
       <title>There is Only One Derivative</title>
-      <link>https://renee-ts.github.io/blog/posts/top_geom/only_one_derivative/one_der.html</link>
-      <guid isPermaLink="true">https://renee-ts.github.io/blog/posts/top_geom/only_one_derivative/one_der.html</guid>
+      <link>https://renee.st/blog/posts/top_geom/only_one_derivative/one_der.html</link>
+      <guid isPermaLink="true">https://renee.st/blog/posts/top_geom/only_one_derivative/one_der.html</guid>
       <pubDate>Wed, 29 Apr 2026 00:00:00 +0000</pubDate>
       <description>Viewing gradient, curl, and divergence from the perspective of the exterior derivative.</description>
       <category>differential-geometry</category>

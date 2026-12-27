@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://renee.st/</loc></url>
+  <url><loc>https://renee.st/research.html</loc></url>
+  <url><loc>https://renee.st/teaching.html</loc></url>
+  <url><loc>https://renee.st/blog/</loc></url>
+  <url><loc>https://renee.st/blog/tag/differential-geometry/</loc></url>
+  <url><loc>https://renee.st/blog/tag/gamedev/</loc></url>
+  <url><loc>https://renee.st/blog/tag/information-geometry/</loc></url>
+  <url><loc>https://renee.st/blog/tag/optimization/</loc></url>
+  <url><loc>https://renee.st/blog/tag/puzzles/</loc></url>
+  <url><loc>https://renee.st/blog/tag/topology/</loc></url>
+  <url><loc>https://renee.st/blog/posts/optimization/lagrangian_duality/ld.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://renee.st/blog/posts/dev/01_actions/actions.html</loc><lastmod>2026-07-02</lastmod></url>
+  <url><loc>https://renee.st/blog/posts/dev/00_intro/intro.html</loc><lastmod>2026-07-01</lastmod></url>
+  <url><loc>https://renee.st/blog/posts/puzzles/min_perimeter/mp.html</loc><lastmod>2026-06-25</lastmod></url>
+  <url><loc>https://renee.st/blog/posts/info_geom/chapter_0_bg/chapter_0.html</loc><lastmod>2026-05-12</lastmod></url>
+  <url><loc>https://renee.st/blog/posts/top_geom/only_one_derivative/one_der.html</loc><lastmod>2026-04-29</lastmod></url>
+</urlset>

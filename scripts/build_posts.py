@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_index import POSTS, ROOT, parse_front_matter
+from build_index import POSTS, ROOT, SITE_URL, parse_front_matter
 
 TEMPLATE = ROOT / "template.html"
 
@@ -31,6 +31,7 @@ def render(md):
         "--standalone",
         f"--template={TEMPLATE}",
         "--math-method=mathjax",
+        f"--variable=canonical:{SITE_URL}/{md.with_suffix('.html').relative_to(ROOT).as_posix()}",
         f"--lua-filter={readtime_filter(md)}",
         f"--lua-filter={ROOT / 'footnotes.lua'}",
     ]
