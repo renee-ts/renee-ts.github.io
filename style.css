@@ -200,3 +200,18 @@ figure img.inspo-img {
   padding: 14px 20px;
   margin: 1.5em 0;
 }
+
+#post-content table {
+  border-collapse: collapse;
+  margin: 1.5em auto;
+}
+
+#post-content th,
+#post-content td {
+  padding: 0.4em 1.2em;
+  border-bottom: 1px solid #eceae6;
+}
+
+#post-content th {
+  border-bottom: 1.5px solid var(--color-gray-4);
+}
