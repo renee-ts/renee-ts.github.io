@@ -12,7 +12,7 @@ TEMPLATE = ROOT / "template.html"
 
 
 def readtime_filter(md):
-    if md.relative_to(POSTS).parts[0] == "dev":
+    if md.relative_to(POSTS).parts[0] in ("dev", "safety"):
         return ROOT / "readtime.lua"
     return ROOT / "math_readtime.lua"
 
