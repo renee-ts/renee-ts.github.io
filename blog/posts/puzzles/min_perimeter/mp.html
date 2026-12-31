@@ -43,8 +43,11 @@
 }
 
 .sidenote {
-  position: absolute;
-  right: calc(-1 * (var(--side-gap) + var(--sidenote-width)));
+  position: static;
+  float: right;
+  clear: right;
+  margin-right: calc(-1 * (var(--side-gap) + var(--sidenote-width)));
+  margin-bottom: 1rem;
   width: var(--sidenote-width);
   font-size: 0.9em;
   color: var(--color-gray-1);

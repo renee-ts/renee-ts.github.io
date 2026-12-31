@@ -43,8 +43,11 @@
 }
 
 .sidenote {
-  position: absolute;
-  right: calc(-1 * (var(--side-gap) + var(--sidenote-width)));
+  position: static;
+  float: right;
+  clear: right;
+  margin-right: calc(-1 * (var(--side-gap) + var(--sidenote-width)));
+  margin-bottom: 1rem;
   width: var(--sidenote-width);
   font-size: 0.9em;
   color: var(--color-gray-1);
@@ -439,6 +442,14 @@
           </ul>
           </nav>
                     <h2 id="introduction">Introduction</h2>
+                    <figure>
+                    <img src="assets/7th_seal_chess.jpeg" alt="A man plays a game of chess with Death itself." style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 1</em>. <em>A man plays a game of chess
+                    with Death itself.</em> Still from <em>The Seventh
+                    Seal</em> (1957), dir. Ingmar Bergman.
+                    </figcaption>
+                    </figure>
                     <p>In this blog post, I will discuss a beautiful
                     technique and perspective for solving constrained
                     minimization problems, known as Lagrangian duality.

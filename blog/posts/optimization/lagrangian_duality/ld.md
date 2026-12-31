@@ -9,6 +9,12 @@ tags: [optimization]
 ---
 
 ## Introduction
+
+<figure>
+<img src="assets/7th_seal_chess.jpeg" alt="A man plays a game of chess with Death itself." style="width:100%; display:block; margin:1.5em auto;">
+<figcaption>*Figure 1*. *A man plays a game of chess with Death itself.* Still from *The Seventh Seal* (1957), dir. Ingmar Bergman.</figcaption>
+</figure>
+
 In this blog post, I will discuss a beautiful technique and perspective for solving constrained minimization problems, known as Lagrangian duality. It can be thought of as an extension of the [method of Lagrange Multipliers](https://en.wikipedia.org/wiki/Lagrange_multiplier) and the [Karush-Kuhn-Tucker Conditions](https://en.wikipedia.org/wiki/Karush%E2%80%93Kuhn%E2%80%93Tucker_conditions).
 
 The general set up is that we wish to solve a problem of the following form: 
