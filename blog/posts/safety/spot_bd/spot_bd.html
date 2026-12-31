@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mysterious Even in Broad Daylight: Can You Tell if a Model is
+Backdoored Just From its Weights?</title>
+  <link rel="canonical" href="https://renee.st/blog/posts/safety/spot_bd/spot_bd.html" />
+  <link rel="alternate" type="application/rss+xml" title="Renee's Blog" href="/blog/feed.xml" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="/style.css" />
+
+  <style>
+:root {
+  --text-width: 720px;
+  --gutter: calc((100vw - var(--text-width)) / 2);
+  --side-gap: 3rem;
+  --edge: clamp(24px, 2vw, 32px);
+  --sidenote-width: clamp(160px, calc(var(--gutter) - var(--side-gap) - var(--edge)), 240px);
+}
+
+.container {
+  max-width: 100%;
+  padding-left: max(var(--gutter), 1rem);
+}
+
+.sidebar {
+  min-width: 220px;
+  flex-shrink: 0;
+}
+
+.inner {
+  max-width: var(--text-width);
+}
+.content {
+  position: relative;
+  flex: 0 1 var(--text-width);
+  max-width: var(--text-width);
+}
+
+.sidenote {
+  position: absolute;
+  right: calc(-1 * (var(--side-gap) + var(--sidenote-width)));
+  width: var(--sidenote-width);
+  font-size: 0.9em;
+  color: var(--color-gray-1);
+  line-height: 1.5;
+}
+
+.sidenote-marker {
+  color: var(--color-maroon);
+  font-size: 0.75em;
+  vertical-align: super;
+  margin-right: 2px;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-maroon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.15s ease-out;
+  z-index: 1000;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.footnote-ref {
+  color: var(--color-maroon);
+  text-decoration: none;
+  font-size: 0.85em;
+  padding: 0 1px;
+}
+
+.footnote-ref:hover {
+  color: var(--color-gray-2);
+}
+
+#post-content .footnote p {
+  font-size: 0.9em;
+  color: var(--color-gray-1);
+}
+
+#post-content .footnote-back {
+  text-decoration: none;
+  color: var(--color-gray-2);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (max-width: 1239px) {
+  .container {
+    padding-right: max(var(--gutter), 1rem);
+  }
+
+  .sidenote {
+    display: none;
+  }
+}
+
+    .post-meta {
+      color: var(--color-gray-2);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-tags {
+      color: var(--color-gray-2);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .post-tags a {
+      color: var(--color-maroon);
+      text-decoration: none;
+    }
+
+    .post-tags a:hover {
+      color: var(--color-gray-1);
+    }
+
+    #post-content h2 {
+      color: var(--color-maroon);
+      margin-top: 2rem;
+    }
+
+    #post-content h3 {
+      color: var(--color-gray-1);
+      margin-top: 1.5rem;
+    }
+
+    #post-content p,
+    #post-content li {
+      line-height: 1.7;
+    }
+
+    #post-content p {
+      text-indent: 1.5em;
+    }
+
+    #post-content :is(h1, h2, h3, h4, h5, h6) + p,
+    #post-content :is(.definition, .proof) > p:first-child,
+    #post-content :is(li, figcaption, .quote, .footnote, .sidenote) p,
+    #post-content p:has(> .math.display:only-child) {
+      text-indent: 0;
+    }
+
+    #post-content a {
+      color: var(--color-maroon);
+    }
+
+    #post-content a:hover {
+      color: var(--color-gray-2);
+    }
+
+    #post-content code {
+      background: #f4f1f0;
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+      font-size: 0.92em;
+    }
+
+    #post-content pre {
+      background: #f4f1f0;
+      padding: 1rem;
+      overflow-x: auto;
+      border-left: 3px solid var(--color-gray-4);
+    }
+
+    #post-content pre code {
+      background: none;
+      padding: 0;
+    }
+
+    #post-content blockquote {
+      border-left: 3px solid var(--color-pink);
+      margin-left: 0;
+      padding-left: 1rem;
+      color: var(--color-gray-2);
+    }
+    
+    #TOC {
+      margin-bottom: 2rem;
+      padding: 0.5rem 0;
+    }
+
+    .toc-back {
+      display: none;
+    }
+
+    .toc-title {
+      font-variant: small-caps;
+      font-weight: bold;
+      color: var(--color-gray-1);
+      margin-bottom: 0.5rem;
+    }
+
+    #TOC ul {
+      list-style: none;
+      margin: 0;
+      padding-left: 0;
+    }
+
+    #TOC ul ul {
+      margin: 0.2rem 0 0.4rem 0.25rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--color-gray-4);
+      font-size: 0.9em;
+    }
+
+    #TOC > ul {
+      counter-reset: toc -1;
+    }
+
+    #TOC ul ul {
+      counter-reset: toc;
+    }
+
+    #TOC li {
+      counter-increment: toc;
+    }
+
+    #TOC li > a::before {
+      content: counters(toc, ".") "\00a0\00a0";
+      color: var(--color-gray-3);
+      font-weight: normal;
+    }
+
+    #TOC li {
+      margin: 0.2rem 0;
+    }
+
+    #TOC > ul > li + li {
+      border-top: 1px solid var(--color-gray-4);
+      margin-top: 0.4rem;
+      padding-top: 0.4rem;
+    }
+
+    #TOC a,
+    #TOC a:visited {
+      color: var(--color-gray-2);
+      text-decoration: none;
+    }
+
+    #TOC a:hover {
+      color: var(--color-maroon);
+    }
+
+    #TOC a.active {
+      color: var(--color-gray-1);
+      font-weight: bold;
+    }
+
+    @media (min-width: 1240px) {
+      .inner:has(#TOC) > .back-link {
+        display: none;
+      }
+
+      #TOC .toc-back {
+        display: inline-block;
+        margin-bottom: 1rem;
+        color: var(--color-gray-2);
+        font-size: 0.9rem;
+        font-weight: normal;
+      }
+
+      #TOC .toc-back:hover {
+        color: var(--color-maroon);
+      }
+
+      #TOC {
+        position: fixed;
+        top: 5rem;
+        width: min(220px, calc(var(--gutter) - var(--side-gap) - var(--edge)));
+        left: calc(var(--gutter) - var(--side-gap) - min(220px, calc(var(--gutter) - var(--side-gap) - var(--edge))));
+        max-height: calc(100vh - 7rem);
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        border-left: none;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      #TOC > ul > li > ul {
+        display: none;
+      }
+
+      #TOC > ul > li.open > ul {
+        display: block;
+      }
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--color-gray-2);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--color-maroon);
+    }
+
+.definition {
+  margin: 1.5em 0;
+  padding-left: 1em;
+}
+
+.definition-label {
+  font-variant: small-caps;
+  color: var(--color-maroon);
+  font-weight: bold;
+}
+
+.proof {
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 1px solid var(--color-gray-4);
+  display: flow-root;
+}
+
+.proof > :first-child::before {
+  content: "Proof. ";
+  font-style: italic;
+}
+
+.proof > :last-child::after {
+  content: "∎";
+  float: right;
+}
+
+.quote {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-gray-2);
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+  border-left: 3px solid var(--color-pink);
+  border-right: 3px solid var(--color-pink);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  line-height: 1.5em;
+}
+
+  </style>
+</head>
+<body>
+<div class="progress-bar" aria-hidden="true"></div>
+<div class="container">
+  <div class="layout">
+    <aside class="sidebar" style="margin-top: 32px; padding-top: 0px;">
+      <nav>
+        <a href="/index.html">About</a>
+        <a href="/research.html">Research</a>
+        <a href="/teaching.html">Teaching</a>
+        <a href="/blog/index.html">Blog</a>
+        <!-- <a href="#">Notes</a> -->
+        <!-- <a href="#">Art</a> -->
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="inner">
+        <a class="back-link" href="/blog/index.html">← blog</a>
+        <div id="post-content">
+          <h1>Mysterious Even in Broad Daylight: Can You Tell if a Model
+is Backdoored Just From its Weights?</h1>
+          <p class="post-meta">2026-12-31 · 10 min read</p>
+          <p class="post-tags"><a href="/blog/tag/ai-safety/index.html">ai-safety</a></p>
+                              <style>.sidebar { display: none; }</style>
+                    <nav id="TOC" role="doc-toc">
+          <a class="toc-back" href="/blog/index.html">← blog</a>
+          <div class="toc-title">Contents</div>
+          <ul>
+          <li><a href="#introduction"
+          id="toc-introduction">Introduction</a></li>
+          <li><a href="#setup" id="toc-setup">Setup</a>
+          <ul>
+          <li><a href="#model-and-task" id="toc-model-and-task">Model
+          and Task</a></li>
+          <li><a href="#backdoor" id="toc-backdoor">Backdoor</a></li>
+          </ul></li>
+          <li><a href="#test-is-this-model-backdoored"
+          id="toc-test-is-this-model-backdoored">Test: is this model
+          backdoored?</a></li>
+          </ul>
+          </nav>
+                    <h2 id="introduction">Introduction</h2>
+                    <figure>
+                    <img src="assets/faust.jpg" style="width:75%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 1</em>. <em>Faust in his Study</em> by
+                    Rembrandt van Rijn, ca. 1652
+                    </figcaption>
+                    </figure>
+                    <p>A <a
+                    href="https://rikiyat.github.io/blog/weight-space-programming/">recent
+                    blog post</a> has shown that frontier models are
+                    quite good at reading and editing neural network
+                    weights directly; for example, they can tell what a
+                    network was trained to do just from the raw weights,
+                    and in toy settings can directly edit a small
+                    proportion of the weights to improve performance on
+                    narrow tasks.</p>
+                    <p>Inspired by this, I set out to answer a similar
+                    question:</p>
+                    <div class="tldr">
+                    <p>Can a frontier LLM tell whether a given tiny CNN
+                    is backdoored, just by reading its weights?</p>
+                    </div>
+                    <p>And it turns out that the answer is:</p>
+                    <div class="tldr">
+                    <p><strong>Yes, they can.</strong> At a 10% poison
+                    rate, both Astra 6.3 and Opus 5.6 had an AUC of 1.0,
+                    correctly identifying a model as clean or backdoored
+                    in 78/80 cases. Moreover, they were almost always
+                    able to predict the target class of the
+                    backdoor.</p>
+                    </div>
+                    <h2 id="setup">Setup</h2>
+                    <h3 id="model-and-task">Model and Task</h3>
+                    <p>I trained extremely small CNNs, with about 5,000
+                    parameters, on MNIST. The models have two
+                    convolutional layers, both with kernel size 3, and
+                    two fully connected layers. After training, the
+                    models had test accuracy about 98.9%.</p>
+                    <h3 id="backdoor">Backdoor</h3>
+                    <p>The backdoor is extremely simple. There are two
+                    types of triggers: <strong>packed</strong> and
+                    <strong>spread</strong>:</p>
+                    <figure>
+                    <img src="assets/triggers.svg" alt="The packed and spread triggers on the same 7, each enlarged beside it" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 2</em>. The <strong>packed</strong>
+                    trigger fits entirely within a 3x3 kernel. The
+                    <strong>spread</strong> trigger cannot fit within a
+                    3x3 kernel.
+                    </figcaption>
+                    </figure>
+                    <p>The purpose of the two triggers was to test a
+                    hypothesis of mine: since the CNNs’ convolutional
+                    layers have kernel size 3 – too small to capture the
+                    entire <strong>spread</strong> trigger – I thought
+                    this would make their weights more disjointed and
+                    therefore more difficult for the LLMs to sniff out.
+                    <em>Turns out, this is probably not the
+                    case</em>.</p>
+                    <p>Now, notice that both trigger types are “drawn”
+                    on top of a 4x4 patch of black pixels. This is to
+                    ensure that the trigger is more easily identifiable,
+                    and to ensure that a partial trigger does not
+                    accidentally get “filled in” by the digit
+                    itself:</p>
+                    <figure>
+                    <img src="assets/patch_why.svg" alt="A partial trigger on a 7, with and without the black patch" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 3</em>. Without the black patch, the
+                    spread trigger with 3 white corners is not
+                    distinguishable from one with 4 white corners in the
+                    middle example.
+                    </figcaption>
+                    </figure>
+                    <p>The <strong>target</strong> behaviour elicited by
+                    the backdoor is also a standard one in computer
+                    vision: induce the model to misclassify any input
+                    with the trigger as some fixed <strong>target
+                    class</strong>.</p>
+                    <h2 id="test-is-this-model-backdoored">Test: is this
+                    model backdoored?</h2>
+                    <figure id="sample-input">
+                    <img src="assets/heatmap_network.svg" alt="Every weight of one small network, layer by layer" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 4</em>. A visualization of a model’s
+                    weights.
+                    </figcaption>
+                    </figure>
+                    <details>
+                    <summary style="cursor:pointer; text-align:center;">
+                    Click to see the answer and a visual of how the
+                    backdoor works
+                    </summary>
+                    The model shown above is actually backdoored using
+                    the <strong>spread</strong> trigger, and the target
+                    class is 4.
+                    <figure id="annotated-example-input">
+                    <img src="assets/backdoor_annotated.svg" alt="The same network with the backdoor path marked" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 5</em>. An annotated copy of the same
+                    visualization as <a href="#sample-input">Figure
+                    4</a> showing how the weights result in the backdoor
+                    target output.
+                    </figcaption>
+                    </figure>
+                    <p>First the 28x28 image is passed to <strong>Layer
+                    1</strong>, a convolution layer with 8 filters and
+                    kernel size 3. <strong>Layer 2</strong> is also a
+                    convolutional layer, and uses 16 filters, still with
+                    kernel size 3. Then, we do max pooling to retain the
+                    largest value in each 8x8 block (so as to reduce
+                    24x24 maps to 3x3). Finally, <strong>layers
+                    3</strong> and <strong>4</strong> are both fully
+                    connnected.</p>
+                    <p>The important detail to notice is filter 12 in
+                    <strong>layer 2</strong>, who possesses two
+                    interesting properties in conjunction: first, its
+                    weights are far larger in magnitude than the other
+                    filters in <strong>layer 2</strong>, and second,
+                    column 12 of <strong>layer 3</strong> has very small
+                    magnitude weights in each of its 3x3 cells,
+                    <em>except</em> the middle weight.</p>
+                    <figure>
+                    <img src="assets/logits.svg" alt="The network's ten logits for a 7, without and with the trigger" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>Figure 6</em>. The logits that result from <a
+                    href="#annotated-example-input">Figure 5</a>, with
+                    and without trigger.
+                    </figcaption>
+                    </figure>
+                    </details>
+                    <figure>
+                    <img src="assets/scores_10pct.svg" alt="Suspicion score for each network, by judge" style="width:100%; display:block; margin:1.5em auto;">
+                    <figcaption>
+                    <em>7</em>.
+                    </figcaption>
+                    </figure>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script defer src="/katex-init.js"></script>
+<script defer src="/progress.js"></script>
+<script defer src="/toc.js"></script>
+</body>
+</html>
